@@ -4,9 +4,13 @@
   "description": "Todo API built with Node.js, Express, TypeScript, and SQLite",
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && vite build",
+    "build:server": "tsc",
+    "build:client": "vite build",
     "start": "node dist/server.js",
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "concurrently -n server,vite -c blue,green \"ts-node-dev --respawn --transpile-only src/server.ts\" \"vite\"",
+    "dev:server": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev:client": "vite",
     "lint": "eslint src --ext .ts",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -33,6 +37,7 @@
     "@typescript-eslint/parser": "^7.4.0",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vue/tsconfig": "^0.9.1",
+    "concurrently": "^9.2.1",
     "eslint": "^8.57.0",
     "supertest": "^6.3.4",
     "tailwindcss": "^4.3.0",
