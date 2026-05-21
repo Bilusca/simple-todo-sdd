@@ -12,22 +12,34 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@inertiajs/vue3": "^3.2.0",
     "better-sqlite3": "^9.4.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "express": "^4.18.3",
+    "lucide-vue-next": "^1.0.0",
+    "radix-vue": "^1.9.17",
+    "tailwind-merge": "^3.6.0",
+    "vue": "^3.5.34",
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
     "@types/better-sqlite3": "^7.6.8",
     "@types/express": "^4.17.21",
     "@types/node": "^20.11.30",
     "@types/supertest": "^6.0.2",
     "@typescript-eslint/eslint-plugin": "^7.4.0",
     "@typescript-eslint/parser": "^7.4.0",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vue/tsconfig": "^0.9.1",
     "eslint": "^8.57.0",
     "supertest": "^6.3.4",
+    "tailwindcss": "^4.3.0",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.4.3",
     "vite": "^5.2.8",
-    "vitest": "^1.4.0"
+    "vitest": "^1.4.0",
+    "vue-tsc": "^3.3.1"
   }
 }
