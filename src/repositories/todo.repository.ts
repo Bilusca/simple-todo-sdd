@@ -74,7 +74,7 @@ export class SQLiteTodoRepository implements TodoRepository {
 
     const row = db
       .prepare(`UPDATE todos SET ${fields.join(", ")} WHERE id = ? RETURNING *`)
-      .bind(values)
+      .bind(...values)
       .get() as TodoRow | undefined;
 
     return row ? rowToTodo(row) : null;
