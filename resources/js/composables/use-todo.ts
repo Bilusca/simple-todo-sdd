@@ -1,4 +1,4 @@
-import { useForm, router } from "@inertiajs/vue3";
+import { useForm } from "@inertiajs/vue3";
 import type { Todo, CreateTodoPayload, UpdateTodoPayload } from "@/types/todo";
 
 export function useCreateTodo() {
@@ -22,24 +22,4 @@ export function useUpdateTodo(todo: Todo) {
   }
 
   return { form, submit };
-}
-
-export function useToggleTodo(todo: Todo) {
-  function toggle() {
-    router.patch(
-      `/todos/${todo.id}/completed`,
-      { completed: !todo.completed },
-      { preserveScroll: true }
-    );
-  }
-
-  return { toggle };
-}
-
-export function useDeleteTodo(todo: Todo) {
-  function destroy() {
-    router.delete(`/todos/${todo.id}`, { preserveScroll: true });
-  }
-
-  return { destroy };
 }

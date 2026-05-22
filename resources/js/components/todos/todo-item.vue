@@ -89,10 +89,12 @@ function confirmDelete() {
     </div>
 
     <div class="flex shrink-0 items-center gap-1">
-      <Link :href="`/todos/${todo.id}/edit`">
-        <UiButton variant="ghost" size="icon" aria-label="Edit todo">
-          <Pencil class="h-4 w-4" />
-        </UiButton>
+      <Link
+        :href="`/todos/${todo.id}/edit`"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-sm transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label="Edit todo"
+      >
+        <Pencil class="h-4 w-4" aria-hidden="true" />
       </Link>
 
       <UiDialog
