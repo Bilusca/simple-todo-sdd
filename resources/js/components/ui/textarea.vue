@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import { cn } from "@/lib/utils";
 
 defineProps<{
@@ -10,10 +11,15 @@ defineProps<{
 }>();
 
 defineEmits<{ "update:modelValue": [value: string] }>();
+
+const textareaEl = ref<HTMLTextAreaElement | null>(null);
+
+defineExpose({ focus: () => textareaEl.value?.focus() });
 </script>
 
 <template>
   <textarea
+    ref="textareaEl"
     :value="modelValue"
     :placeholder="placeholder"
     :disabled="disabled"

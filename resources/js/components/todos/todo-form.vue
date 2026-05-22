@@ -30,9 +30,9 @@ watch(
     if (!errors) return;
     await nextTick();
     if (errors.title) {
-      titleEl.value?.$el?.focus();
+      titleEl.value?.focus();
     } else if (errors.description) {
-      descriptionEl.value?.$el?.focus();
+      descriptionEl.value?.focus();
     }
   }
 );

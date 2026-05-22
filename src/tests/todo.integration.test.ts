@@ -101,7 +101,9 @@ describe("GET /api/v1/todos", () => {
 
   it("200 — returns all todos ordered by createdAt descending", async () => {
     await createTodo("First");
+    await new Promise((r) => setTimeout(r, 2));
     await createTodo("Second");
+    await new Promise((r) => setTimeout(r, 2));
     await createTodo("Third");
 
     const res = await request(app).get("/api/v1/todos");

@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { cn } from "@/lib/utils";
-defineProps<{ class?: string }>();
+defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <div :class="cn('rounded-xl border bg-card text-card-foreground shadow-sm', $props.class)">
+  <div
+    v-bind="$attrs"
+    :class="[
+      'rounded-xl border bg-card text-card-foreground shadow-sm',
+      ($attrs.class as string | undefined),
+    ]"
+  >
     <slot />
   </div>
 </template>

@@ -3,6 +3,7 @@ import { ref, watch } from "vue";
 import { Link, router } from "@inertiajs/vue3";
 import { Pencil, Trash2 } from "lucide-vue-next";
 import type { Todo } from "@/types/todo";
+import UiCard from "@/components/ui/card.vue";
 import UiCheckbox from "@/components/ui/checkbox.vue";
 import UiButton from "@/components/ui/button.vue";
 import UiDialog from "@/components/ui/dialog.vue";
@@ -60,9 +61,9 @@ function confirmDelete() {
 </script>
 
 <template>
-  <div
+  <UiCard
     v-if="visible"
-    class="flex items-start gap-4 rounded-xl border bg-card p-4 shadow-sm transition-opacity"
+    class="flex items-start gap-4 p-4 transition-opacity"
     :class="{ 'opacity-60': optimisticCompleted }"
   >
     <UiCheckbox
@@ -121,5 +122,5 @@ function confirmDelete() {
         </div>
       </UiDialog>
     </div>
-  </div>
+  </UiCard>
 </template>

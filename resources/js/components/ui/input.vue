@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import { cn } from "@/lib/utils";
 
 defineProps<{
@@ -9,10 +10,15 @@ defineProps<{
 }>();
 
 defineEmits<{ "update:modelValue": [value: string] }>();
+
+const inputEl = ref<HTMLInputElement | null>(null);
+
+defineExpose({ focus: () => inputEl.value?.focus() });
 </script>
 
 <template>
   <input
+    ref="inputEl"
     :value="modelValue"
     :placeholder="placeholder"
     :disabled="disabled"
