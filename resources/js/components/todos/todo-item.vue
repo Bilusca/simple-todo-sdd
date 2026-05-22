@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { Link, router } from "@inertiajs/vue3";
-import { Pencil } from "lucide-vue-next";
+import { Pencil, Trash2 } from "lucide-vue-next";
 import type { Todo } from "@/types/todo";
 import UiCheckbox from "@/components/ui/checkbox.vue";
 import UiButton from "@/components/ui/button.vue";
+import UiDialog from "@/components/ui/dialog.vue";
 
 const props = defineProps<{ todo: Todo }>();
 
@@ -14,46 +15,59 @@ const createdAt = new Date(props.todo.createdAt).toLocaleDateString("en-US", {
   day: "numeric",
 });
 
-// FR-FE-004: optimistic local state
+// FR-FE-004: optimistic toggle
 const optimisticCompleted = ref(props.todo.completed);
-const pending = ref(false);
+const togglePending = ref(false);
 
-// Keep in sync when Inertia refreshes the page props
 watch(() => props.todo.completed, (val) => {
   optimisticCompleted.value = val;
 });
 
 function toggle() {
-  if (pending.value) return;
+  if (togglePending.value) return;
 
   const next = !optimisticCompleted.value;
-  optimisticCompleted.value = next; // optimistic flip
-  pending.value = true;
+  optimisticCompleted.value = next;
+  togglePending.value = true;
 
   router.patch(
     `/todos/${props.todo.id}/completed`,
     { completed: next },
     {
       preserveScroll: true,
-      onError: () => {
-        optimisticCompleted.value = !next; // rollback
-      },
-      onFinish: () => {
-        pending.value = false;
-      },
+      onError: () => { optimisticCompleted.value = !next },
+      onFinish: () => { togglePending.value = false },
     },
   );
+}
+
+// FR-FE-005: optimistic delete with rollback
+const confirmOpen = ref(false);
+const visible = ref(true);
+const deletePending = ref(false);
+
+function confirmDelete() {
+  confirmOpen.value = false;
+  visible.value = false; // optimistic removal
+  deletePending.value = true;
+
+  router.delete(`/todos/${props.todo.id}`, {
+    preserveScroll: true,
+    onError: () => { visible.value = true }, // rollback
+    onFinish: () => { deletePending.value = false },
+  });
 }
 </script>
 
 <template>
   <div
+    v-if="visible"
     class="flex items-start gap-4 rounded-xl border bg-card p-4 shadow-sm transition-opacity"
     :class="{ 'opacity-60': optimisticCompleted }"
   >
     <UiCheckbox
       :model-value="optimisticCompleted"
-      :disabled="pending"
+      :disabled="togglePending"
       class="mt-0.5 shrink-0"
       :aria-label="`Mark '${todo.title}' as ${optimisticCompleted ? 'incomplete' : 'complete'}`"
       @update:model-value="toggle"
@@ -74,10 +88,36 @@ function toggle() {
       <p class="text-xs text-muted-foreground">{{ createdAt }}</p>
     </div>
 
-    <Link :href="`/todos/${todo.id}/edit`">
-      <UiButton variant="ghost" size="icon" aria-label="Edit todo">
-        <Pencil class="h-4 w-4" />
-      </UiButton>
-    </Link>
+    <div class="flex shrink-0 items-center gap-1">
+      <Link :href="`/todos/${todo.id}/edit`">
+        <UiButton variant="ghost" size="icon" aria-label="Edit todo">
+          <Pencil class="h-4 w-4" />
+        </UiButton>
+      </Link>
+
+      <UiDialog
+        v-model:open="confirmOpen"
+        title="Delete todo"
+        :description="`'${todo.title}' will be permanently deleted and cannot be recovered.`"
+      >
+        <template #trigger>
+          <UiButton
+            variant="ghost"
+            size="icon"
+            :disabled="deletePending"
+            aria-label="Delete todo"
+            class="text-muted-foreground hover:text-destructive"
+            @click="confirmOpen = true"
+          >
+            <Trash2 class="h-4 w-4" />
+          </UiButton>
+        </template>
+
+        <div class="flex justify-end gap-3">
+          <UiButton variant="outline" @click="confirmOpen = false">Cancel</UiButton>
+          <UiButton variant="destructive" @click="confirmDelete">Delete</UiButton>
+        </div>
+      </UiDialog>
+    </div>
   </div>
 </template>
