@@ -32,7 +32,8 @@ function prodAssets(): string {
     <script type="module" src="/build/${entry.file}"></script>`;
 }
 
-export function renderHtml(pageData: string): string {
+// Inertia v3 expects page data in a <script data-page="app" type="application/json"> tag
+export function renderHtml(pageJson: string): string {
   const assets = isDev ? devAssets() : prodAssets();
 
   return `<!DOCTYPE html>
@@ -44,7 +45,8 @@ export function renderHtml(pageData: string): string {
     ${assets}
   </head>
   <body>
-    <div id="app" data-page="${pageData}"></div>
+    <div id="app"></div>
+    <script data-page="app" type="application/json">${pageJson}</script>
   </body>
 </html>`;
 }

@@ -1,7 +1,6 @@
 import express from "express";
 import path from "path";
-import inertia from "inertia-node";
-import { renderHtml } from "./views/root.html";
+import { inertiaMiddleware } from "./middleware/inertia";
 import todoApiRoutes from "./routes/todo.routes";
 import webRoutes from "./routes/web.routes";
 
@@ -14,7 +13,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use("/build", express.static(path.resolve(process.cwd(), "public/build")));
 
 // Inertia middleware — must come before web routes
-app.use(inertia(renderHtml));
+app.use(inertiaMiddleware);
 
 // REST API
 app.use("/api/v1", todoApiRoutes);

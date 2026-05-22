@@ -9,6 +9,9 @@ const service = new TodoService(repository);
 
 const router = Router();
 
+// GET /
+router.get("/", (_req, res) => res.redirect("/todos"));
+
 // GET /todos
 router.get("/todos", (req: Request, res: Response) => {
   const todos = service.findAll();
