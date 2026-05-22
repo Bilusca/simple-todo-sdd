@@ -21,6 +21,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "express": "^4.18.3",
+    "inertia-node": "^2.0.0",
     "lucide-vue-next": "^1.0.0",
     "radix-vue": "^1.9.17",
     "tailwind-merge": "^3.6.0",
